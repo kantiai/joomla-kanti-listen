@@ -20,6 +20,7 @@ jobs:
           php cli/joomla.php extension:install --path=$PWD/../out/plg_content_kantilisten-1.0.1.zip
           mysql -uroot -proot joomla < ../test/article.sql
           php -S 127.0.0.1:8080 -t $PWD ../test/router.php > ../server.log 2>&1 & sleep 3; cd ..
+          curl -s "http://127.0.0.1:8080/index.php?option=com_content&view=article&id=1" | grep -o "[^<]*anti[^>]*" | head -5
           pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
           python test/in_browser.py "http://127.0.0.1:8080/index.php?option=com_content&view=article&id=1" out/page.png "Two cups of tea. Your tea is ready. The cup is hot. First point. Second point."
       - uses: actions/upload-artifact@v4

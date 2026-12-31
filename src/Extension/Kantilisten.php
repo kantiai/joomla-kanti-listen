@@ -38,7 +38,8 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
 
     private function add(Event $event, string $place): void
     {
-        [$context, $article] = array_values($event->getArguments());
+        $context = $event->getArgument('context');
+        $article = $event->getArgument('subject');
         $app = $this->getApplication();
 
         if (
