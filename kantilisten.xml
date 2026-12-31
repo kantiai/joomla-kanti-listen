@@ -19,10 +19,8 @@
 		<filename>CMUDICT-LICENSE</filename>
 	</files>
 	<media destination="plg_content_kantilisten" folder="media">
-		<filename>view.js</filename>
-		<filename>worker.js</filename>
-		<filename>style.css</filename>
-		<filename>kanti.wasm</filename>
+		<folder>js</folder>
+		<folder>css</folder>
 	</media>
 	<languages folder="language">
 		<language tag="en-GB">en-GB/plg_content_kantilisten.ini</language>
