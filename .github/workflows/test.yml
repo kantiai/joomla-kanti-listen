@@ -19,7 +19,7 @@ jobs:
           cd site; php installation/joomla.php install --no-interaction --site-name="Tea" --admin-user="Ana Test" --admin-username=ana --admin-password=long-test-password --admin-email=ana@example.com --db-type=mysqli --db-host=127.0.0.1 --db-user=root --db-pass=root --db-name=joomla --db-prefix=j_ | tail -3
           php cli/joomla.php extension:install --path=$PWD/../out/plg_content_kantilisten-1.0.1.zip
           mysql -uroot -proot joomla < ../test/article.sql
-          cd ..; sudo apt-get install -y -qq apache2 libapache2-mod-php8.3 php8.3-mysql php8.3-xml php8.3-intl php8.3-gd php8.3-zip php8.3-mbstring > /dev/null; sudo rm -rf /var/www/html; sudo cp -R site /var/www/html; sudo chown -R www-data /var/www/html; sudo systemctl restart apache2; sleep 2
+          cd ..; sudo apt-get update -qq; sudo apt-get install -y -qq apache2 libapache2-mod-php8.3 php8.3-mysql php8.3-xml php8.3-intl php8.3-gd php8.3-zip php8.3-mbstring > /dev/null; sudo rm -rf /var/www/html; sudo cp -R site /var/www/html; sudo chown -R www-data /var/www/html; sudo systemctl restart apache2; sleep 2
           curl -s "http://127.0.0.1/index.php?option=com_content&view=article&id=1" | grep -o "[^<]*anti[^>]*" | head -5
           pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
           python test/in_browser.py "http://127.0.0.1/index.php?option=com_content&view=article&id=1" out/page.png "Two cups of tea. Your tea is ready. The cup is hot. First point. Second point."
