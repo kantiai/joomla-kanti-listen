@@ -18,9 +18,8 @@ jobs:
           sudo systemctl start mysql; mysql -uroot -proot -e "create database joomla; alter user 'root'@'localhost' identified with mysql_native_password by 'root'" 2>/dev/null || mysql -uroot -proot -e "create database if not exists joomla"
           cd site; php installation/joomla.php install --no-interaction --site-name="Tea" --admin-user="Ana Test" --admin-username=ana --admin-password=long-test-password --admin-email=ana@example.com --db-type=mysqli --db-host=127.0.0.1 --db-user=root --db-pass=root --db-name=joomla --db-prefix=j_ | tail -3
           php cli/joomla.php extension:install --path=$PWD/../out/plg_content_kantilisten-1.0.1.zip
-          mysql -uroot -proot joomla -e "update j_extensions set enabled=1 where element='kantilisten' or (folder in ('api-authentication','webservices') and element in ('basic','content'))"
+          mysql -uroot -proot joomla < ../test/article.sql
           php -S 127.0.0.1:8080 -t $PWD ../test/router.php > ../server.log 2>&1 & sleep 3; cd ..
-          curl -sS -i -u ana:long-test-password -H 'Content-Type: application/json' -H 'Accept: application/vnd.api+json' http://127.0.0.1:8080/api/index.php/v1/content/articles -d '{"title":"Two cups of tea.","catid":2,"language":"*","state":1,"articletext":"<p>Your tea is ready.<br>The <em>cup</em> is hot.</p><pre>do not read this code</pre><ul><li>First point.</li><li>Second point.</li></ul>"}' | head -c 1500; echo
           pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
           python test/in_browser.py "http://127.0.0.1:8080/index.php?option=com_content&view=article&id=1" out/page.png "Two cups of tea. Your tea is ready. The cup is hot. First point. Second point."
       - uses: actions/upload-artifact@v4
