@@ -12,7 +12,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: "8.3", extensions: "mysqli, gd, intl, zip" }
       - run: |
-          mkdir -p out site; zip -qr out/plg_content_kantilisten-1.0.1.zip kantilisten.xml services src language media LICENSE NOTICE CMUDICT-LICENSE
+          mkdir -p out site; zip -qr out/plg_content_kantilisten-1.0.1.zip kantilisten.xml services src language media LICENSE LICENSE-VOICE NOTICE CMUDICT-LICENSE
           T=$(gh api "repos/joomla/joomla-cms/releases?per_page=60" --jq '[.[]|select(.prerelease|not)|.tag_name|select(startswith("${{ matrix.joomla }}."))][0]'); echo "Joomla $T"
           gh release download $T -R joomla/joomla-cms -p "Joomla_$T-Stable-Full_Package.zip" -O j.zip; unzip -q j.zip -d site
           sudo systemctl start mysql; mysql -uroot -proot -e "create database joomla; alter user 'root'@'localhost' identified with mysql_native_password by 'root'" 2>/dev/null || mysql -uroot -proot -e "create database if not exists joomla"
