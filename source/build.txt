@@ -1,4 +1,3 @@
-#!/bin/sh
 # Builds the voice files from this folder: sh build.txt OUTPUT_FOLDER
 # Needs clang and wasm-ld from LLVM. Made with LLVM 23.1.7. Both files give the same samples.
 # kanti.wasm runs everywhere. In kanti-simd.wasm the compiler itself uses the vector instructions of today's browsers.
