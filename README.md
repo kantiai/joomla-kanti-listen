@@ -8,13 +8,13 @@ Turn on one plugin, and every article gets a Listen button that reads it aloud i
 
 ## Start
 
-1. Download `plg_content_kantilisten-1.0.1.zip` from the [latest release](https://github.com/kantiai/joomla-kanti-listen/releases/latest).
+1. Download `plg_content_kantilisten-1.0.2.zip` from the [latest release](https://github.com/kantiai/joomla-kanti-listen/releases/latest).
 2. In Joomla, open **System, Install, Extensions** and drop the file there.
 3. Open **System, Manage, Plugins**, find **Content - Listen button (Kanti)** and enable it.
 
 ## Why this one
 
-- The voice and its engine are one file of 262 KB on your own site. It loads only when somebody presses the button.
+- The voice and its engine are one file of 355 KB on your own site. It loads only when somebody presses the button.
 - Your server does no work and stores no audio files. Your text goes to nobody.
 - Listeners can pause, continue and stop, also with the keyboard. Screen readers are told what happens.
 - Put the button above or below the text, on all articles or only in the categories you pick.
