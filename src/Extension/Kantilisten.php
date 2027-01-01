@@ -1,7 +1,9 @@
 <?php
 
 /**
- * @license GPL-2.0-or-later
+ * @package     Kantilisten
+ * @copyright   (C) 2026 Kanti AI <https://kantiai.com>
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 namespace KantiAI\Plugin\Content\Kantilisten\Extension;
@@ -56,13 +58,13 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
         }
 
         $assets = $app->getDocument()->getWebAssetManager();
-        $assets->registerAndUseStyle('plg_content_kantilisten', 'plg_content_kantilisten/style.css', ['version' => '1.0.4']);
-        $assets->registerAndUseScript('plg_content_kantilisten', 'plg_content_kantilisten/view.js', ['version' => '1.0.4'], ['defer' => true]);
+        $assets->registerAndUseStyle('plg_content_kantilisten', 'plg_content_kantilisten/style.css', ['version' => '1.0.5']);
+        $assets->registerAndUseScript('plg_content_kantilisten', 'plg_content_kantilisten/view.js', ['version' => '1.0.5'], ['defer' => true]);
 
         $files = Uri::root(true) . '/media/plg_content_kantilisten/js/';
         $data  = [
-            'wasm'     => $files . 'kanti.wasm?1.0.4',
-            'worker'   => $files . 'worker.js?1.0.4',
+            'wasm'     => $files . 'kanti.wasm?1.0.5',
+            'worker'   => $files . 'worker.js?1.0.5',
             'selector' => '.com-content-article, article, main',
             // The page's own heading, author, date, tags and links to other articles.
             'skip'     => '.com-content-article > .page-header:has(~ .page-header), .article-info, .pagenavigation, .com-content-article__navigation, .tags',

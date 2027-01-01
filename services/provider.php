@@ -1,7 +1,9 @@
 <?php
 
 /**
- * @license GPL-2.0-or-later
+ * @package     Kantilisten
+ * @copyright   (C) 2026 Kanti AI <https://kantiai.com>
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
  */
 
 defined('_JEXEC') or die;
