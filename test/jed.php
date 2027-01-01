@@ -30,12 +30,13 @@ $bad = 0;
 
 foreach ($all['rules'] as $rule) {
     echo $rule['id'], ' ', json_encode($rule['data']['count']), $rule['error'], "\n";
-    $bad += ($rule['error'] !== '' ? 1 : 0) + ($rule['data']['count']['error'] ?? 0) + ($rule['data']['count']['compat'] ?? 0);
+    $bad += ($rule['error'] !== '' ? 1 : 0) + ($rule['data']['count']['error'] ?? 0)
+        + ($rule['data']['count']['warning'] ?? 0) + ($rule['data']['count']['compatibility'] ?? 0);
 
     foreach ($rule['data']['issues'] as $issue) {
         echo '   ', strip_tags(json_encode($issue, JSON_UNESCAPED_SLASHES)), "\n";
     }
 }
 
-echo count($all['rules']), " rules, $bad errors\n";
+echo count($all['rules']), " rules, $bad errors and warnings\n";
 exit($bad || !$all['rules'] ? 1 : 0);

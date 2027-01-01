@@ -8,7 +8,9 @@
 
 namespace KantiAI\Plugin\Content\Kantilisten\Extension;
 
+// phpcs:disable PSR1.Files.SideEffects
 defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
 
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
@@ -46,7 +48,8 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
 
         if (
             $context !== 'com_content.article' || $place !== $this->params->get('place', 'top')
-            || !$app->isClient('site') || $app->getInput()->getCmd('format', 'html') !== 'html' || $app->getInput()->getBool('print')
+            || !$app->isClient('site') || $app->getInput()->getCmd('format', 'html') !== 'html'
+            || $app->getInput()->getBool('print')
         ) {
             return;
         }
@@ -58,8 +61,9 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
         }
 
         $assets = $app->getDocument()->getWebAssetManager();
-        $assets->registerAndUseStyle('plg_content_kantilisten', 'plg_content_kantilisten/style.css', ['version' => '1.0.5']);
-        $assets->registerAndUseScript('plg_content_kantilisten', 'plg_content_kantilisten/view.js', ['version' => '1.0.5'], ['defer' => true]);
+        $asset  = 'plg_content_kantilisten';
+        $assets->registerAndUseStyle($asset, $asset . '/style.css', ['version' => '1.0.5']);
+        $assets->registerAndUseScript($asset, $asset . '/view.js', ['version' => '1.0.5'], ['defer' => true]);
 
         $files = Uri::root(true) . '/media/plg_content_kantilisten/js/';
         $data  = [
@@ -67,7 +71,8 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
             'worker'   => $files . 'worker.js?1.0.5',
             'selector' => '.com-content-article, article, main',
             // The page's own heading, author, date, tags and links to other articles.
-            'skip'     => '.com-content-article > .page-header:has(~ .page-header), .article-info, .pagenavigation, .com-content-article__navigation, .tags',
+            'skip'     => '.com-content-article > .page-header:has(~ .page-header), .article-info, .pagenavigation, '
+                . '.com-content-article__navigation, .tags',
         ];
 
         foreach (['pause', 'resume', 'loading', 'playing', 'paused', 'finished', 'empty', 'failed'] as $word) {
@@ -81,8 +86,10 @@ final class Kantilisten extends CMSPlugin implements SubscriberInterface
             $html .= ' data-kanti-' . $name . '="' . $safe($value) . '"';
         }
 
-        $html .= '><button type="button" class="kanti-listen-btn" data-kanti-play>' . $safe($this->params->get('button', 'Listen to this article')) . '</button>'
-            . '<button type="button" class="kanti-listen-btn kanti-listen-stop" data-kanti-stop hidden>' . $safe(Text::_('PLG_CONTENT_KANTILISTEN_STOP')) . '</button>'
+        $html .= '><button type="button" class="kanti-listen-btn" data-kanti-play>'
+            . $safe($this->params->get('button', 'Listen to this article')) . '</button>'
+            . '<button type="button" class="kanti-listen-btn kanti-listen-stop" data-kanti-stop hidden>'
+            . $safe(Text::_('PLG_CONTENT_KANTILISTEN_STOP')) . '</button>'
             . '<span class="kanti-listen-status" data-kanti-status role="status"></span></div>';
 
         if (method_exists($event, 'addResult')) {
